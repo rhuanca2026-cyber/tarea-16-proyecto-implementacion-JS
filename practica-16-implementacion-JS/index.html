@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD de Joyas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>💎 Gestión de Joyas</h1>
+  </header>
+
+  <main>
+    <!-- FORMULARIO -->
+    <section class="form-section">
+      <h2 id="form-title">Agregar Joya</h2>
+
+      <form id="jewel-form">
+        <input type="hidden" id="jewel-id" />
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" required placeholder="Ej: Anillo de oro" />
+
+        <label for="tipo">Tipo:</label>
+        <select id="tipo" required>
+          <option value="">-- Seleccione --</option>
+          <option value="Anillo">Anillo</option>
+          <option value="Collar">Collar</option>
+          <option value="Pulsera">Pulsera</option>
+          <option value="Aretes">Aretes</option>
+          <option value="Dije">Dije</option>
+        </select>
+
+        <label for="material">Material:</label>
+        <input type="text" id="material" required placeholder="Ej: Oro 18k" />
+
+        <label for="precio">Precio ($):</label>
+        <input type="number" id="precio" min="0" step="0.01" required placeholder="Ej: 250.00" />
+
+        <label for="stock">Stock:</label>
+        <input type="number" id="stock" min="0" required placeholder="Ej: 5" />
+
+        <div class="buttons">
+          <button type="submit" id="btn-submit">Guardar</button>
+          <button type="button" id="btn-cancel" class="secondary" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLA -->
+    <section class="table-section">
+      <h2>Lista de Joyas</h2>
+      <input type="text" id="search" placeholder="🔍 Buscar por nombre o tipo..." />
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Material</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="jewel-table"></tbody>
+      </table>
+
+      <p id="empty-msg" class="empty">No hay joyas registradas aún.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema CRUD para administrar joyas de Pureza Marina">
+  <title>Administración de joyas | Pureza Marina</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <p class="marca">PUREZA MARINA</p>
+      <h1>Administración de joyas</h1>
+      <p class="subtitulo">Registra y administra tu catálogo de productos</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel">
+      <h2 id="titulo-formulario">Registrar una joya</h2>
+
+      <form id="formulario-joya">
+        <input type="hidden" id="joya-id">
+
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Nombre de la joya *</label>
+            <input type="text" id="nombre" maxlength="60"
+                   placeholder="Ej. Collar de perlas" required>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoría *</label>
+            <select id="categoria" required>
+              <option value="">Selecciona una categoría</option>
+              <option value="Collares">Collares</option>
+              <option value="Pulseras">Pulseras</option>
+              <option value="Aretes">Aretes</option>
+              <option value="Anillos">Anillos</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="precio">Precio (Bs) *</label>
+            <input type="number" id="precio" min="0.01" step="0.01"
+                   placeholder="Ej. 150.00" required>
+          </div>
+
+          <div class="campo">
+            <label for="stock">Cantidad disponible *</label>
+            <input type="number" id="stock" min="0" step="1"
+                   placeholder="Ej. 10" required>
+          </div>
+
+          <div class="campo campo-completo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" rows="3" maxlength="250"
+                      placeholder="Describe brevemente la joya"></textarea>
+          </div>
+        </div>
+
+        <div class="acciones-formulario">
+          <button type="submit" id="boton-guardar" class="boton boton-principal">
+            Guardar joya
+          </button>
+          <button type="button" id="boton-cancelar" class="boton boton-secundario" hidden>
+            Cancelar edición
+          </button>
+        </div>
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="cabecera-listado">
+        <div>
+          <h2>Catálogo de joyas</h2>
+          <p class="texto-secundario">Productos guardados en este navegador</p>
+        </div>
+        <span id="total-joyas" class="contador">0 joyas</span>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Stock</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="lista-joyas">
+            <!-- JavaScript inserta aquí las joyas -->
+          </tbody>
+        </table>
+      </div>
+      <p id="lista-vacia" class="lista-vacia">Todavía no hay joyas registradas.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2026 Pureza Marina - Administración de joyas</p>
+  </footer>
+</body>
+</html>
